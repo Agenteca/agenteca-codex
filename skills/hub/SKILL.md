@@ -59,6 +59,7 @@ Never apply a plan on your own initiative. Agreement to one plan is not agreemen
 - **Hand-edited file**: name each file and ask, file by file, whether they accept losing it. Add `--overwrite <file>` only for the ones they accepted.
 - **`PLAN_CHANGED` error**: the repository changed since the plan. Do step 1 again and show the new plan.
 - **No target tool detected**: ask which tools to install for (`claude`, `codex`, `copilot`, `cursor`, `opencode`) and add `--tool <list>`.
+- **No terminal** (for example in ChatGPT): you cannot run commands. Give the user the exact commands to run in a terminal in their project, the `--dry-run` one first, and tell them what to check in the plan before they apply it. Never say a package is installed when you did not see it done.
 - **Install counts**: after an installation, `ahub` may print a one-time note about anonymous install counts. Pass it on to the user as written; they can turn counts off with `ahub config set install-count off`.
 
 ## What you do not do

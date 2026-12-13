@@ -1,7 +1,46 @@
 {
   "name": "agenteca",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Every change is shown as a plan before anything is written.",
+  "author": {
+    "name": "Agenteca",
+    "url": "https://agenteca.org"
+  },
+  "homepage": "https://agenteca.org",
+  "repository": "https://github.com/Agenteca/agenteca-codex",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agents",
+    "skills",
+    "mcp",
+    "catalog",
+    "package-manager"
+  ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Agenteca",
+    "shortDescription": "Find and install agent skills",
+    "longDescription": "Agenteca is an open catalog of AI agent packages: skills, agents, commands, hooks and MCP servers for Codex, Claude Code, GitHub Copilot, Cursor and OpenCode.\n\nSearch the catalog by need, tool or use, read what a package contains (its files, its license and the result of its security scan) and get the command that installs it. Searching and reading go through the hosted Agenteca server and change nothing.\n\nInstalling happens on your computer with ahub, the open-source Agenteca command line, in two steps: Codex shows you the plan (files written, hooks and MCP servers with their commands) and applies it only after you agree. In ChatGPT, where commands cannot run, Agenteca gives you the commands to run yourself.\n\nPackages are written by their authors and come from public repositories. The security scan catches known tricks but does not prove that a package is safe: read it before installing.",
+    "developerName": "Agenteca",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Search the catalog",
+      "Read a package before installing it",
+      "List the uses of the catalog"
+    ],
+    "websiteURL": "https://agenteca.org",
+    "supportURL": "https://github.com/Agenteca/agenteca-codex/issues",
+    "privacyPolicyURL": "https://agenteca.org/privacy",
+    "termsOfServiceURL": "https://agenteca.org/terms",
+    "defaultPrompt": [
+      "Find a skill to review pull requests",
+      "What does the pdf package contain?",
+      "What kinds of agents does Agenteca list?"
+    ],
+    "brandColor": "#5646FF",
+    "brandColorDark": "#9A91FF",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
 }

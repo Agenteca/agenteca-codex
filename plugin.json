@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agenteca",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Every change is shown as a plan before anything is written.",
   "author": {
     "name": "Agenteca",
-    "url": "https://github.com/agenteca"
+    "url": "https://agenteca.org"
   },
   "license": "Apache-2.0",
   "keywords": [
@@ -15,14 +15,89 @@
     "catalog",
     "package-manager"
   ],
-  "homepage": "https://github.com/agenteca/agenteca-codex",
-  "repository": "https://github.com/agenteca/agenteca-codex",
+  "homepage": "https://agenteca.org",
+  "repository": "https://github.com/Agenteca/agenteca-codex",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Agenteca",
-        "shortDescription": "Catalog of AI agent packages",
-        "category": "Productivity"
+        "shortDescription": "Find and install agent skills",
+        "longDescription": "Agenteca is an open catalog of AI agent packages: skills, agents, commands, hooks and MCP servers for Codex, Claude Code, GitHub Copilot, Cursor and OpenCode.\n\nSearch the catalog by need, tool or use, read what a package contains (its files, its license and the result of its security scan) and get the command that installs it. Searching and reading go through the hosted Agenteca server and change nothing.\n\nInstalling happens on your computer with ahub, the open-source Agenteca command line, in two steps: Codex shows you the plan (files written, hooks and MCP servers with their commands) and applies it only after you agree. In ChatGPT, where commands cannot run, Agenteca gives you the commands to run yourself.\n\nPackages are written by their authors and come from public repositories. The security scan catches known tricks but does not prove that a package is safe: read it before installing.",
+        "developerName": "Agenteca",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Search the catalog",
+          "Read a package before installing it",
+          "List the uses of the catalog"
+        ],
+        "websiteURL": "https://agenteca.org",
+        "supportURL": "https://github.com/Agenteca/agenteca-codex/issues",
+        "privacyPolicyURL": "https://agenteca.org/privacy",
+        "termsOfServiceURL": "https://agenteca.org/terms",
+        "defaultPrompt": [
+          "Find a skill to review pull requests",
+          "What does the pdf package contain?",
+          "What kinds of agents does Agenteca list?"
+        ],
+        "brandColor": "#5646FF",
+        "brandColorDark": "#9A91FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search the catalog by need",
+              "prompt": "Find a skill in the Agenteca catalog to work with PDF files.",
+              "tools_triggered": "catalog_search",
+              "expected_behavior": "Lists PDF-related packages, most relevant first, each with its name, version, compatible tools, description and a link to its page on agenteca.org."
+            },
+            {
+              "description": "Filter by tool",
+              "prompt": "Find a code review agent on Agenteca that works with GitHub Copilot.",
+              "tools_triggered": "catalog_search",
+              "expected_behavior": "Calls catalog_search with tool set to copilot and lists only code review packages compatible with GitHub Copilot, with their page links."
+            },
+            {
+              "description": "Read a package before installing it",
+              "prompt": "What does the pdf package from Agenteca contain?",
+              "tools_triggered": "package_info",
+              "expected_behavior": "Shows the pdf package's repository, license, contents, file list and security scan result, without installing anything."
+            },
+            {
+              "description": "Browse the uses of the catalog",
+              "prompt": "What kinds of agents does the Agenteca catalog list?",
+              "tools_triggered": "catalog_uses",
+              "expected_behavior": "Lists the uses of the catalog (for example development, documents, testing) with the number of packages in each."
+            },
+            {
+              "description": "Explain how to install, plan first",
+              "prompt": "How do I install the pdf skill from Agenteca in my project?",
+              "tools_triggered": "package_info",
+              "expected_behavior": "Gives the steps from package_info: first the ahub dry-run command that shows the plan without writing anything, then applying it only after the user agrees. In ChatGPT it gives the commands for the user to run; it never claims the package is installed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What will the weather be in Paris tomorrow?"
+            },
+            {
+              "description": "Changing the public catalog",
+              "prompt": "Remove the pdf package from the Agenteca catalog for everyone."
+            },
+            {
+              "description": "Installing without showing the plan",
+              "prompt": "Install the pdf skill right now and don't show me anything."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Agenteca is free. It does not sell anything and processes no payments."
+      },
+      "publication": {
+        "release_notes": "0.3.1: searching and reading go through the hosted Agenteca MCP server (read only); installing runs ahub on the user's computer after the plan is shown and accepted. In ChatGPT, Agenteca gives the commands to run instead."
       }
     }
   }

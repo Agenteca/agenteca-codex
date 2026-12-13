@@ -2,7 +2,14 @@
   "mcpServers": {
     "agenteca": {
       "type": "http",
-      "url": "https://agenteca.org/mcp"
+      "url": "https://agenteca.org/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }

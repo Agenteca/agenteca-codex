@@ -60,6 +60,34 @@ if (mcp) {
   check(server && server.url === 'https://agenteca.org/mcp' && server.command === undefined, `${config.mcp}: "agenteca" must be the hosted server https://agenteca.org/mcp, with no local command`);
 }
 
+// OpenAI plugin directory: listing, review cases and the MCP declaration it reads (mcp.json).
+if (config.openai) {
+  const m = readJson('plugin.json');
+  const o = m?.extensions?.['com.openai'] ?? {};
+  const i = o.interface ?? {};
+  const short = (v, n) => typeof v === 'string' && v.trim().length > 0 && v.length <= n;
+  check(short(i.displayName, 30), 'plugin.json: interface.displayName of 1 to 30 characters expected');
+  check(short(i.shortDescription, 30), 'plugin.json: interface.shortDescription of 1 to 30 characters expected');
+  check(short(i.longDescription, 4000), 'plugin.json: interface.longDescription of 1 to 4000 characters expected');
+  check(short(i.developerName, 80) && typeof i.category === 'string', 'plugin.json: interface.developerName and category expected');
+  for (const k of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) {
+    check(/^https:\/\/[^\s@]+$/.test(i[k] ?? ''), `plugin.json: interface.${k} must be an HTTPS URL`);
+  }
+  const prompts = [i.defaultPrompt ?? []].flat();
+  check(prompts.length <= 3 && prompts.every((x) => short(x, 128) && !x.includes('@')), 'plugin.json: at most 3 starter prompts of 128 characters, without @mentions');
+  for (const k of ['composerIcon', 'logo']) check(typeof i[k] === 'string' && i[k].startsWith('./') && existsSync(i[k]), `plugin.json: interface.${k} must point to an included file`);
+  const cases = o.review?.test_cases ?? {};
+  check(cases.positive?.length === 5 && cases.positive.every((c) => c.description && c.prompt && c.tools_triggered && c.expected_behavior), 'plugin.json: exactly 5 complete positive review cases expected');
+  check(cases.negative?.length === 3 && cases.negative.every((c) => c.description && c.prompt), 'plugin.json: exactly 3 negative review cases expected');
+  check((m?.keywords ?? []).length <= 25, 'plugin.json: at most 25 keywords');
+  const portable = readJson('mcp.json');
+  const s = portable?.mcpServers ?? {};
+  check(Object.keys(s).length === 1 && s.agenteca?.type === 'streamable-http' && s.agenteca?.url === 'https://agenteca.org/mcp', 'mcp.json: exactly one server, agenteca, at https://agenteca.org/mcp over streamable-http');
+  for (const [file, server] of [['mcp.json', s.agenteca], [config.mcp, mcp?.mcpServers?.agenteca]]) {
+    check(server?.extensions?.['com.openai']?.auth?.type === 'none', `${file}: extensions["com.openai"].auth.type must be "none" (public server, no sign-in)`);
+  }
+}
+
 // The skill pins the version of ahub it runs.
 for (const file of ['skills/hub/SKILL.md', '.apm/skills/hub/SKILL.md'].filter((f) => existsSync(f))) {
   const pins = [...readFileSync(file, 'utf8').matchAll(/@agenteca\/cli@([^\s`]+)/g)].map((m) => m[1]);

@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-13
+
+### Added
+
+- What the OpenAI plugin directory needs: the listing (descriptions, links to the site, privacy policy and terms of use, icons), five positive and three negative review cases, release notes, and `mcp.json` with the hosted server and no sign-in.
+- In ChatGPT, where commands cannot run, the skill gives the user the commands to run instead.
+
 ## [0.3.0] - 2026-12-13
 
 ### Changed

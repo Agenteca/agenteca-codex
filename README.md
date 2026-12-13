@@ -53,7 +53,17 @@ Each package is scanned before installation (invisible Unicode, download-and-exe
 
 ## Status
 
-Version 0.3.0. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.2.4. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Codex was not installed on the development machine, so loading the plugin, reading `.mcp.json` (the documentation also mentions `mcp.json`) and the exact marketplace schema have not been tried in the tool.
+Version 0.3.1. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.2.4. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Codex was not installed on the development machine, so loading the plugin, reading `.mcp.json` (the documentation also mentions `mcp.json`) and the exact marketplace schema have not been tried in the tool.
+
+## OpenAI plugin directory
+
+`plugin.json` carries what the OpenAI plugin directory needs under `extensions["com.openai"]`: the listing, five positive and three negative review cases, and the release notes. The directory reads the MCP server from `mcp.json` (no sign-in: `auth.type` is `none`). To build the archive to upload:
+
+```bash
+git archive --format=zip -o agenteca-codex-$(node -p "require('./plugin.json').version").zip HEAD
+```
+
+Files marked `export-ignore` in `.gitattributes` (CI, checks, Codex marketplace) stay out of it. In ChatGPT, where commands cannot run, the skill gives the user the commands instead of running them.
 
 ## Development
 
