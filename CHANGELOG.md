@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-13
+
+### Changed
+
+- The OpenAI directory listing describes what the plugin does in Codex and ChatGPT without naming other assistants, and the review case that filtered by tool now filters on Codex (the directory check flags names of other assistants).
+
 ## [0.3.1] - 2026-12-13
 
 ### Added

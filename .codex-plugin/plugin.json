@@ -1,6 +1,6 @@
 {
   "name": "agenteca",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Every change is shown as a plan before anything is written.",
   "author": {
     "name": "Agenteca",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Agenteca",
     "shortDescription": "Find and install agent skills",
-    "longDescription": "Agenteca is an open catalog of AI agent packages: skills, agents, commands, hooks and MCP servers for Codex, Claude Code, GitHub Copilot, Cursor and OpenCode.\n\nSearch the catalog by need, tool or use, read what a package contains (its files, its license and the result of its security scan) and get the command that installs it. Searching and reading go through the hosted Agenteca server and change nothing.\n\nInstalling happens on your computer with ahub, the open-source Agenteca command line, in two steps: Codex shows you the plan (files written, hooks and MCP servers with their commands) and applies it only after you agree. In ChatGPT, where commands cannot run, Agenteca gives you the commands to run yourself.\n\nPackages are written by their authors and come from public repositories. The security scan catches known tricks but does not prove that a package is safe: read it before installing.",
+    "longDescription": "Agenteca is an open catalog of AI agent packages: skills, agents, commands, hooks and MCP servers that Codex can use.\n\nSearch the catalog by need, tool or use, read what a package contains (its files, its license and the result of its security scan) and get the command that installs it. Searching and reading go through the hosted Agenteca server and change nothing.\n\nInstalling happens on your computer with ahub, the open-source Agenteca command line, in two steps: Codex shows you the plan (files written, hooks and MCP servers with their commands) and applies it only after you agree. In ChatGPT, where commands cannot run, Agenteca gives you the commands to run yourself.\n\nPackages are written by their authors and come from public repositories. The security scan catches known tricks but does not prove that a package is safe: read it before installing.",
     "developerName": "Agenteca",
     "category": "Developer Tools",
     "capabilities": [

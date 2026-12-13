@@ -53,7 +53,7 @@ Each package is scanned before installation (invisible Unicode, download-and-exe
 
 ## Status
 
-Version 0.3.1. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.2.4. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Codex was not installed on the development machine, so loading the plugin, reading `.mcp.json` (the documentation also mentions `mcp.json`) and the exact marketplace schema have not been tried in the tool.
+Version 0.3.2. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.2.4. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Codex was not installed on the development machine, so loading the plugin, reading `.mcp.json` (the documentation also mentions `mcp.json`) and the exact marketplace schema have not been tried in the tool.
 
 ## OpenAI plugin directory
 

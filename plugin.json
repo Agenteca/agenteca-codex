@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agenteca",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Every change is shown as a plan before anything is written.",
   "author": {
     "name": "Agenteca",
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "Agenteca",
         "shortDescription": "Find and install agent skills",
-        "longDescription": "Agenteca is an open catalog of AI agent packages: skills, agents, commands, hooks and MCP servers for Codex, Claude Code, GitHub Copilot, Cursor and OpenCode.\n\nSearch the catalog by need, tool or use, read what a package contains (its files, its license and the result of its security scan) and get the command that installs it. Searching and reading go through the hosted Agenteca server and change nothing.\n\nInstalling happens on your computer with ahub, the open-source Agenteca command line, in two steps: Codex shows you the plan (files written, hooks and MCP servers with their commands) and applies it only after you agree. In ChatGPT, where commands cannot run, Agenteca gives you the commands to run yourself.\n\nPackages are written by their authors and come from public repositories. The security scan catches known tricks but does not prove that a package is safe: read it before installing.",
+        "longDescription": "Agenteca is an open catalog of AI agent packages: skills, agents, commands, hooks and MCP servers that Codex can use.\n\nSearch the catalog by need, tool or use, read what a package contains (its files, its license and the result of its security scan) and get the command that installs it. Searching and reading go through the hosted Agenteca server and change nothing.\n\nInstalling happens on your computer with ahub, the open-source Agenteca command line, in two steps: Codex shows you the plan (files written, hooks and MCP servers with their commands) and applies it only after you agree. In ChatGPT, where commands cannot run, Agenteca gives you the commands to run yourself.\n\nPackages are written by their authors and come from public repositories. The security scan catches known tricks but does not prove that a package is safe: read it before installing.",
         "developerName": "Agenteca",
         "category": "Developer Tools",
         "capabilities": [
@@ -55,9 +55,9 @@
             },
             {
               "description": "Filter by tool",
-              "prompt": "Find a code review agent on Agenteca that works with GitHub Copilot.",
+              "prompt": "Find a code review agent on Agenteca that works with Codex.",
               "tools_triggered": "catalog_search",
-              "expected_behavior": "Calls catalog_search with tool set to copilot and lists only code review packages compatible with GitHub Copilot, with their page links."
+              "expected_behavior": "Calls catalog_search with tool set to codex and lists only code review packages compatible with Codex, with their page links."
             },
             {
               "description": "Read a package before installing it",
@@ -97,7 +97,7 @@
         "commerce_description": "Agenteca is free. It does not sell anything and processes no payments."
       },
       "publication": {
-        "release_notes": "0.3.1: searching and reading go through the hosted Agenteca MCP server (read only); installing runs ahub on the user's computer after the plan is shown and accepted. In ChatGPT, Agenteca gives the commands to run instead."
+        "release_notes": "0.3.2: the listing describes what the plugin does in Codex and ChatGPT. Searching and reading go through the hosted Agenteca MCP server (read only); installing runs ahub on the user's computer after the plan is shown and accepted. In ChatGPT, Agenteca gives the commands to run instead."
       }
     }
   }
