@@ -84,7 +84,9 @@ if (config.openai) {
   const s = portable?.mcpServers ?? {};
   check(Object.keys(s).length === 1 && s.agenteca?.type === 'streamable-http' && s.agenteca?.url === 'https://agenteca.org/mcp', 'mcp.json: exactly one server, agenteca, at https://agenteca.org/mcp over streamable-http');
   for (const [file, server] of [['mcp.json', s.agenteca], [config.mcp, mcp?.mcpServers?.agenteca]]) {
-    check(server?.extensions?.['com.openai']?.auth?.type === 'none', `${file}: extensions["com.openai"].auth.type must be "none" (public server, no sign-in)`);
+    // Codex 0.180 drops a server that has any other key ("unknown field `extensions`"): the sign-in type
+    // that the OpenAI directory asks for goes in the uploaded archive only, never in this repository.
+    check(Object.keys(server ?? {}).every((k) => ['type', 'url', 'headers'].includes(k)), `${file}: only type, url and headers in the server, or Codex ignores it`);
   }
 }
 

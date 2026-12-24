@@ -8,9 +8,10 @@ Agenteca is a catalog and manager for agent packages: skills, agents, commands, 
 
 ```bash
 codex plugin marketplace add agenteca/agenteca-codex
+codex plugin add agenteca@agenteca
 ```
 
-Then install the `agenteca` plugin from `/plugins` inside Codex.
+The second command can also be done inside Codex, from `/plugins`.
 
 ## Use
 
@@ -25,7 +26,7 @@ Then install the `agenteca` plugin from `/plugins` inside Codex.
 | `/hub remove <package>`      | Remove the package and its files                           |
 | `/hub list`, `/hub outdated` | Installed packages, available updates                      |
 
-In Codex the skill is called with `$hub`; Codex has no project slash commands.
+In Codex, type `$agenteca:hub` where this table says `/hub`, for example `$agenteca:hub install pdf`: Codex has no project slash commands. Typing `$hub` offers it too.
 
 ## What this plugin connects to, runs and writes
 
@@ -55,17 +56,13 @@ Each package is scanned before installation (invisible Unicode, download-and-exe
 
 ## Status
 
-Version 0.3.3. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.8.2. Checked: `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes. Not checked: everything else. Codex was not installed on the development machine, so loading the plugin, reading `.mcp.json` (the documentation also mentions `mcp.json`) and the exact marketplace schema have not been tried in the tool.
+Version 0.3.4. Searching and reading go through `https://agenteca.org/mcp`; installing runs `@agenteca/cli` 0.8.2. Tried in Codex CLI 0.180.0 on Linux, without an account: the two install commands, the `agenteca:hub` skill and the connection to the MCP server. Not tried: a whole conversation with a model, the Codex app and the IDE extension. `plugin.json` validates against the official Agent Plugins 1.0.0 schema, and `scripts/validate.mjs` passes.
 
 ## OpenAI plugin directory
 
-`plugin.json` carries what the OpenAI plugin directory needs under `extensions["com.openai"]`: the listing, five positive and three negative review cases, and the release notes. The directory reads the MCP server from `mcp.json` (no sign-in: `auth.type` is `none`). To build the archive to upload:
+`plugin.json` carries what the OpenAI plugin directory needs under `extensions["com.openai"]`: the listing, five positive and three negative review cases, and the release notes. The directory also asks for the sign-in type of the MCP server in the uploaded `mcp.json` (`"extensions": { "com.openai": { "auth": { "type": "none" } } }` in the server entry). Codex ignores a server that has this key when the plugin is installed from this repository, so it is added to the archive only, on top of `git archive HEAD`.
 
-```bash
-git archive --format=zip -o agenteca-codex-$(node -p "require('./plugin.json').version").zip HEAD
-```
-
-Files marked `export-ignore` in `.gitattributes` (CI, checks, Codex marketplace) stay out of it. In ChatGPT, where commands cannot run, the skill gives the user the commands instead of running them.
+Files marked `export-ignore` in `.gitattributes` (CI, checks, Codex marketplace) stay out of the archive. In ChatGPT, where commands cannot run, the skill gives the user the commands instead of running them.
 
 ## Development
 

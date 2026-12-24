@@ -13,7 +13,7 @@ Always answer in the user's language.
 
 ## Two parts
 
-- **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`. In Codex this skill can also be called with `$hub`.
+- **Search and read** through the `agenteca` MCP server, hosted at `https://agenteca.org/mcp`. It only reads: `catalog_search`, `package_info`, `catalog_uses`, `catalog_packs`. In Codex this skill is called with `$agenteca:hub`.
 - **Install, update, remove and list** with the `ahub` command, run in a terminal in the user's project folder: `npx -y @agenteca/cli@0.8.2 <command>` (or `ahub <command>` if the user installed it). Codex asks the user before running each command.
 
 ## Subcommands

@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-24
+
+### Fixed
+
+- Codex loads the hosted MCP server again: it ignored it because of a key meant for the OpenAI directory (`extensions` in `mcp.json`), so searching and reading packages fell back to the command line. The key now goes only in the archive uploaded to the directory.
+- The skill is called with `$agenteca:hub` in Codex: the README and the skill said `$hub`.
+
+### Changed
+
+- The README installs the plugin with `codex plugin add agenteca@agenteca`.
+
 ## [0.3.3] - 2026-12-24
 
 ### Added
