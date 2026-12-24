@@ -1,6 +1,6 @@
 {
   "name": "agenteca",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Search, inspect, install and update AI agent packages (skills, agents, commands, hooks, MCP servers) from the Agenteca catalog. Every change is shown as a plan before anything is written.",
   "author": {
     "name": "Agenteca",
@@ -27,7 +27,8 @@
     "capabilities": [
       "Search the catalog",
       "Read a package before installing it",
-      "List the uses of the catalog"
+      "List the uses of the catalog",
+      "Browse packs of packages by profession"
     ],
     "websiteURL": "https://agenteca.org",
     "supportURL": "https://github.com/Agenteca/agenteca-codex/issues",

@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-24
+
+### Added
+
+- Packs by profession: the skill shows them with `catalog_packs` and installs a whole pack with `add pack:<name>`, after its plan.
+
+### Fixed
+
+- `update` and `remove` accept the names of the catalog (`pdf@agenteca`): the skill runs `@agenteca/cli` 0.8.2. With 0.2.4 they answered "is not a direct dependency of this project".
+- Installing, updating or removing a package for one tool no longer removes the other packages from the other tools.
+- The plan shown before an installation names the tools that receive the package, and the skill also shows the warnings of `ahub`.
+
+### Changed
+
+- New icon.
+
 ## [0.3.2] - 2026-12-13
 
 ### Changed
